@@ -4,7 +4,7 @@ st = {"mode": "STOP", "count": 0}
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        if self.path == "/status":            # 상태 → JSON
+        if self.path == "/status":            # 상태 -> JSON
             body, code = json.dumps(st).encode(), 200
         elif self.path == "/start":           # 명령
             st["mode"] = "RIGHT"

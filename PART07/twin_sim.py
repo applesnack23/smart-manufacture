@@ -3,15 +3,15 @@
 
 실행 순서
   1) 먼저 Python 프로그램(rule_run.py · ai_run.py · 학습)을 실행
-     → Modbus 서버 127.0.0.1:1502 가 뜬다
+     -> Modbus 서버 127.0.0.1:1502 가 뜬다
   2) 다른 터미널에서
        python twin_sim.py           (화면 있음)
        python twin_sim.py --fast    (강화학습 때: 5 배 빠르게)
        python twin_sim.py --nogui   (화면 없이)
 
 주고받는 값 (modbus_server.py 와 같음, 20 ms 마다)
-  HR0  ← 트윈이 씀  : bit0 센서 A, bit1 센서 B, bit2 박스 사라짐
-  HR10 → 트윈이 읽음: bit0 LEFT, bit1 RIGHT, bit2 RESET
+  HR0  <- 트윈이 씀  : bit0 센서 A, bit1 센서 B, bit2 박스 사라짐
+  HR10 -> 트윈이 읽음: bit0 LEFT, bit1 RIGHT, bit2 RESET
 """
 import socket, struct, sys, threading, time
 
@@ -32,9 +32,9 @@ def step(cmd, dt):
     if cmd & 4:                 # RESET: 박스를 센서 A 자리로
         box["x"], box["lost"] = START, 0
     elif not box["lost"]:
-        if cmd & 2:             # RIGHT → B 쪽
+        if cmd & 2:             # RIGHT -> B 쪽
             box["x"] += SPEED * dt
-        elif cmd & 1:           # LEFT  → A 쪽
+        elif cmd & 1:           # LEFT  -> A 쪽
             box["x"] -= SPEED * dt
         if box["x"] < LOST_L or box["x"] > LOST_R:
             box["lost"] = 1
@@ -80,7 +80,7 @@ def _try_connect():             # 화면이 멈추지 않게 따로 연결 시�
     state["trying"] = False
 
 def tick():
-    """20 ms 마다: HR10 읽기 → 박스 움직이기 → HR0 쓰기"""
+    """20 ms 마다: HR10 읽기 -> 박스 움직이기 -> HR0 쓰기"""
     if not state["ok"]:
         now = time.time()       # 연결 시도는 1 초에 한 번만
         if not state["trying"] and now - state["last"] >= 1.0:
