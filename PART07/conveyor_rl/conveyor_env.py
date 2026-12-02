@@ -5,7 +5,7 @@ import gymnasium as gym
 sys.path.append(".")
 import twin
 
-TRIPS = 3                       # 왕복 몇 번이면 성공 (0 = 끝없이 왕복)
+TRIPS = 0                       # 0 = 끝없이 왕복 (3 이면 왕복 3 번에 성공)
 
 class ConveyorEnv(gym.Env):
     # [1] 행동 0 STOP · 1 LEFT · 2 RIGHT, 상태 [A, B, LAST]
@@ -30,7 +30,8 @@ class ConveyorEnv(gym.Env):
         self.last = 1 if a else (2 if b else self.last)
         done = bool(lost) or (TRIPS > 0 and self.trips >= TRIPS)   # [5] 끝
         if done: r = -10.0 if lost else 10.0           # 떨어뜨림 · 성공
-        cut = self.steps >= 500 and not done           # 시간 초과
-        if cut and TRIPS > 0: r = -5.0
+        cut = self.steps >= 500 and not done           # 시간 끝 (500 걸음)
+        if cut and TRIPS > 0: r = -5.0                 # 목표가 있을 때만 벌
         if done or cut: twin.write(0)
-        return np.array([a, b, self.last]), r, done, cut, {}
+        info = {"trips": self.trips, "lost": int(lost)}  # 기록용
+        return np.array([a, b, self.last]), r, done, cut, info

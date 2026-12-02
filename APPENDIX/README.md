@@ -23,4 +23,21 @@
 - 공유 폴더: 탐색기 주소창 `\\192.168.7.1\projects`
 - OpenPLC 웹: http://192.168.7.1:8080 (openplc / openplc)
 
+## 황금 이미지를 직접 만들 때 (선생님) — `setup-usb-gadget.sh`
+배포 이미지를 쓰면 이 단계는 필요 없습니다. Raspberry Pi OS Lite 를 새로 구워 황금 이미지를 만들 때만 씁니다.
+
+1. Imager 로 구운 뒤 SD 카드를 라즈베리파이에 꽂기 **전에** PC 에서 boot 드라이브(`cmdline.txt` 가 보이는 드라이브)를 엽니다.
+2. `cmdline.txt` 한 줄 끝에 공백 하나 + `modules-load=dwc2,libcomposite`
+3. `config.txt` 맨 끝에 `[all]` 다음 줄 `dtoverlay=dwc2,dr_mode=peripheral`
+4. `user-data` 의 `runcmd:` 블록 끝에 두 줄 추가 (들여쓰기 공백 2칸, 줄 끝 `\` 는 다음 줄과 이어진 한 줄)
+   ```yaml
+     - [ bash, -c, "sed 's/\\r$//' /boot/firmware/setup-usb-gadget.sh \
+         | bash > /boot/firmware/setup-usb-gadget.log 2>&1" ]
+     - [ reboot ]
+   ```
+5. 이 폴더의 `setup-usb-gadget.sh` 를 boot 드라이브 최상위에 복사합니다.
+6. SD 카드를 꽂고 「USB」 포트를 PC 에 연결한 뒤 5 분 기다립니다. 결과는 boot 드라이브의 `setup-usb-gadget.log` 에 남습니다.
+
+스크립트가 하는 일: NCM(Windows 11 · macOS · Linux) · RNDIS(Windows 10) 이더넷과 ACM 시리얼을 함께 가진 복합 USB 장치를 만들고, 두 이더넷을 브리지(`usbbr0`)로 묶어 `192.168.7.1/24` 로 설정합니다. 라즈베리파이가 PC 에 `192.168.7.x` 주소를 나눠 주므로 PC 쪽 설정은 필요 없습니다.
+
 자세한 내용은 교재 PART 04 5-2 와 부록 4 장을 봅니다.

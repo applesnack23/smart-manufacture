@@ -5,14 +5,16 @@
   <title>컨베이어 운전 화면</title>
   <style>
     body   { font-family: sans-serif; font-size: 22px; margin: 20px; }
-    .box   { border: 2px solid #999; border-radius: 8px; padding: 10px; margin: 8px 0; width: 400px; }
+    .box   { border: 2px solid #999; border-radius: 8px; padding: 10px;
+             margin: 8px 0; width: 400px; }
     .on    { background: #2e7d32; color: white; }
     button { font-size: 22px; padding: 8px 20px; }
   </style>
 </head>
 <body>
   <h1>컨베이어 운전 화면</h1>
-  <div class="box">상태: <b id="mode">-</b> · 왕복 <b id="count">0</b> 회</div>
+  <div class="box">상태: <b id="mode">-</b> ·
+    왕복 <b id="count">0</b> 회</div>
   <div class="box" id="sa">센서 A</div>
   <div class="box" id="sb">센서 B</div>
   <button onclick="fetch('/start')">시작</button>

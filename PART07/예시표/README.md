@@ -4,7 +4,7 @@
 |---|---|
 | `sl_table.json` | 지도학습 (`sl_train.py`) |
 | `il_clean_table.json` | 모방학습 (`il_train.py`, STOP · 사라짐 줄을 지운 뒤) |
-| `ppo_table.json` | 강화학습 (`ppo_train.py` → `ppo_export.py`) |
+| `ppo_table.json` | 강화학습 (`ppo_train.py` → `ppo_export.py`, 8 × 8 신경망 · 빠른 트윈에서 20,224 걸음 · 끝없이 왕복) |
 
 표의 키는 `"A,B,LAST"` 이고, 값은 0 = STOP, 1 = LEFT, 2 = RIGHT 입니다.
 

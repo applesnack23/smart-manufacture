@@ -13,7 +13,8 @@ PROGRAM conveyor
     CNT_RST  AT %QX2.6 : BOOL;     (* 카운트 초기화 *)
     COUNT    AT %MW0   : INT;      (* 왕복 횟수 *)
     CNT : CTU;
-    ALM_RST  AT %QX2.5 : BOOL;     (* 알람 리셋 — HMI 에서도 같은 주소(코일 21) *)
+    (* 알람 리셋 — HMI 에서도 같은 주소(코일 21) *)
+    ALM_RST  AT %QX2.5 : BOOL;
     ALARM    AT %QX3.1 : BOOL;     (* 알람 — 리셋 전까지 1 유지 (코일 25) *)
     BLINK    AT %QX3.2 : BOOL;     (* 알람 깜빡임 — HMI 램프용 (코일 26) *)
     T_LOST : TON;                  (* 움직이는데 센서가 박스를 못 본 시간 *)

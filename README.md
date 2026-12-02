@@ -10,8 +10,8 @@
 | `PART04` | `requirements.txt` — AI 패키지 목록 (`C:\PART07` 가상환경에 설치) | — |
 | `PART05` Python | `C:\PART05` (`ex_*.py`, `web\panel.html`, `연습\`) | `\\192.168.7.1\projects\PART05` (`p01 ~ p04`, `cycle_*`, `RaspberryPi_cycle.py`, `panel.html`) |
 | `PART06` OpenPLC | `C:\PART06` (`.st` 는 OpenPLC Editor 에서 열기, `ex_*.py`, `web\panel.html`) | `\\192.168.7.1\projects\PART06` (`web_server.py`, `hmi_view`, `hmi_plc`) |
-| `PART07` Physical AI | `C:\PART07` (디지털 트윈 · 지도 · 모방 · 강화학습), `예시표` (학습 결과 예시 JSON) | `\\192.168.7.1\projects\PART07` (`ai_run_gpio.py 표파일.json`) |
-| `APPENDIX` 배포 이미지 | 라즈베리파이 OS 이미지 링크 (https://vo.la/ZUvFmAM) · 굽는 법 · 접속 방법 (로그인 이름 `twiniex`) | — |
+| `PART07` Physical AI | `C:\PART07` (디지털 트윈 · 지도 · 모방 · 강화학습 8 × 8 PPO · 학습 기록), `예시표` (학습 결과 예시 JSON), `conveyor_rl\예시_trainlog` (학습 기록 예시) | `\\192.168.7.1\projects\PART07` (`ai_run_gpio.py 표파일.json`) |
+| `APPENDIX` 배포 이미지 | 라즈베리파이 OS 이미지 링크 (https://vo.la/ZUvFmAM) · 굽는 법 · 접속 방법 (로그인 `twiniex` / `qwer1234`) · `setup-usb-gadget.sh` (선생님이 황금 이미지를 만들 때 SD 카드 boot 드라이브 최상위에 복사 — USB 가젯 설정, 교재 부록 그림 9-20) | — |
 
 ## 받기
 - 초록색 **Code** 단추 → **Download ZIP** → 압축 풀기
@@ -23,6 +23,16 @@ cd C:\PART07
 py -3.13 -m venv .venv
 .venv\Scripts\activate
 python -m pip install -r requirements.txt
+```
+
+## 강화학습 (PART 07) — 끝없이 왕복 · 8 × 8 신경망
+```
+cd C:\PART07
+python conveyor_rl/ppo_train_log.py        (학습 + 기록, 기록 없이: ppo_train.py)
+python twin_sim.py --fast                  (새 터미널 — 빠른 트윈에서 학습)
+python conveyor_rl/ppo_export.py           (ppo_table.json 만들기)
+python conveyor_rl/ppo_weights.py          (가중치 · 12 상태 확률 보기)
+tensorboard --logdir conveyor_rl/logs      (그래프 · CUSTOM SCALARS)
 ```
 
 ## 라즈베리파이에서 실행

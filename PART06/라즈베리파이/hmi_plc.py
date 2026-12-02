@@ -2,7 +2,8 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json, socket, struct, time
 
-PLC = ("127.0.0.1", 502)            # 같은 라즈베리파이의 OpenPLC (Modbus TCP)
+# 같은 라즈베리파이의 OpenPLC (Modbus TCP)
+PLC = ("127.0.0.1", 502)
 
 def modbus(fc, addr, value):
     """Modbus 요청 하나: fc 1 = 코일 읽기, 2 = 입력 읽기, 5 = 코일 쓰기"""
@@ -15,13 +16,16 @@ def bits(fc, addr, n):
     return [(data[k // 8] >> (k % 8)) & 1 for k in range(n)]
 
 def status():
-    a, b = bits(1, 11, 2)                    # SENSOR_A · B = %QX1.3 · 1.4 = 코일 11 · 12
+    # SENSOR_A · B = %QX1.3 · 1.4 = 코일 11 · 12
+    a, b = bits(1, 11, 2)
     right, left = bits(1, 2, 2)              # %QX0.2 · %QX0.3 = 코일 2 · 3
-    auto, alarm = bits(1, 24, 2)             # %QX3.0 · %QX3.1 = 코일 24 · 25
+    # %QX3.0 · %QX3.1 = 코일 24 · 25
+    auto, alarm = bits(1, 24, 2)
     return {"a": a, "b": b, "right": right, "left": left,
             "auto": auto, "alarm": alarm}
 
-BUTTON = {"/auto": 16, "/manual": 17,        # %QX2.0 ~ %QX2.5 = 코일 16 ~ 21
+# %QX2.0 ~ %QX2.5 = 코일 16 ~ 21
+BUTTON = {"/auto": 16, "/manual": 17,
           "/fwd": 18, "/rev": 19, "/stop": 20, "/arst": 21}
 
 def press(coil):                             # 누름 버튼 = 0.3 초 동안만 1
@@ -29,7 +33,8 @@ def press(coil):                             # 누름 버튼 = 0.3 초 동안만
         modbus(5, coil, 0xFF00)              # 0xFF00 = 1 쓰기
         time.sleep(0.3)
     finally:
-        modbus(5, coil, 0)                   # 무슨 일이 있어도 0 으로 되돌림
+        # 무슨 일이 있어도 0 으로 되돌림
+        modbus(5, coil, 0)
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):

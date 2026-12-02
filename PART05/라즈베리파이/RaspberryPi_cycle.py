@@ -1,4 +1,5 @@
-# RaspberryPi_cycle.py — 왕복 사이클 + 웹 운전 화면 (브라우저 http://192.168.7.1:8000)
+# RaspberryPi_cycle.py — 왕복 사이클 + 웹 운전 화면 (브라우저
+# http://192.168.7.1:8000)
 from gpiozero import DigitalInputDevice, Motor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json, threading, time
@@ -6,7 +7,8 @@ import json, threading, time
 sensor_a = DigitalInputDevice(17, pull_up=True)    # 1 = 감지
 sensor_b = DigitalInputDevice(27, pull_up=True)
 motor = Motor(forward=23, backward=24, pwm=False)
-st = {"mode": "STOP", "a": 0, "b": 0, "count": 0}  # 설비 상태 (웹 화면으로 보냄)
+# 설비 상태 (웹 화면으로 보냄)
+st = {"mode": "STOP", "a": 0, "b": 0, "count": 0}
 
 def step():                                        # (2) 판단
     if st["mode"] == "RIGHT" and st["b"]:
@@ -28,7 +30,8 @@ class Handler(BaseHTTPRequestHandler):             # 브라우저의 요청에 �
         self.send_response(200)
         self.end_headers()
         self.wfile.write(body)
-    def log_message(self, *args):                  # 접속 기록은 화면에 찍지 않음
+    # 접속 기록은 화면에 찍지 않음
+    def log_message(self, *args):
         pass
 
 server = ThreadingHTTPServer(("", 8000), Handler)

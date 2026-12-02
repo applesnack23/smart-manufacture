@@ -2,17 +2,20 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json, socket, struct
 
-PLC = ("127.0.0.1", 502)            # 같은 라즈베리파이의 OpenPLC (Modbus TCP)
+# 같은 라즈베리파이의 OpenPLC (Modbus TCP)
+PLC = ("127.0.0.1", 502)
 
 def bits(fc, addr, n):
     """비트 n 개 읽기: fc 1 = 코일(%QX), 2 = 입력(%IX) -> [0, 1, ...]"""
     with socket.create_connection(PLC, timeout=1) as s:
         s.sendall(struct.pack(">HHHBBHH", 1, 0, 6, 1, fc, addr, n))
-        data = s.recv(260)[9:]               # 앞 9 바이트(머리말) 뒤가 데이터
+        # 앞 9 바이트(MBAP 머리말 7 + 기능 코드 1 + 바이트 수 1) 뒤가 데이터
+        data = s.recv(260)[9:]
     return [(data[k // 8] >> (k % 8)) & 1 for k in range(n)]
 
 def status():
-    a, b = bits(1, 11, 2)                    # SENSOR_A · B = %QX1.3 · 1.4 = 코일 11 · 12
+    # SENSOR_A · B = %QX1.3 · 1.4 = 코일 11 · 12
+    a, b = bits(1, 11, 2)
     right, left = bits(1, 2, 2)              # %QX0.2 · %QX0.3 = 코일 2 · 3
     return {"a": a, "b": b, "right": right, "left": left}
 

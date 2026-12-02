@@ -10,9 +10,10 @@ PROGRAM conveyor
     B_DONE : BOOL;
     TA : TON;                      (* On-Delay 타이머 *)
     TB : TON;
-    CNT_RST  AT %QX2.6 : BOOL;     (* 카운트 초기화 — Monitoring 의 true · false *)
+    (* 카운트 초기화 — Monitoring 의 true · false *)
+    CNT_RST  AT %QX2.6 : BOOL;
     COUNT    AT %MW0   : INT;      (* 왕복 횟수 — Monitoring 에서 보임 *)
-    CNT : CTU;                     (* Up Counter — 0 → 1 될 때마다 1 씩 *)
+    CNT : CTU;                     (* Up Counter — 0 -> 1 될 때마다 1 씩 *)
   END_VAR
   (* 0 : 센서 뒤집기 — D0 는 감지 = 0 이므로 NOT 으로 1 = 감지 *)
   SENSOR_A := NOT RAW_A;
@@ -26,8 +27,10 @@ PROGRAM conveyor
   TB(IN := SENSOR_B, PT := T#3s);
   B_DONE := TB.Q;
   (* 4 · 5 : 3 초 뒤 출발 *)
-  MOVE_RIGHT := (A_DONE OR MOVE_RIGHT) AND NOT SENSOR_B AND NOT MOVE_LEFT;
-  MOVE_LEFT := (B_DONE OR MOVE_LEFT) AND NOT SENSOR_A AND NOT MOVE_RIGHT;
+  MOVE_RIGHT := (A_DONE OR MOVE_RIGHT) AND NOT SENSOR_B
+                AND NOT MOVE_LEFT;
+  MOVE_LEFT := (B_DONE OR MOVE_LEFT) AND NOT SENSOR_A
+               AND NOT MOVE_RIGHT;
 END_PROGRAM
 
 CONFIGURATION Config0

@@ -6,7 +6,7 @@ sys.path.append(".")
 import ai_table
 
 # [1] 학습한 모델 읽기
-model = PPO.load("conveyor_rl/ppo_conveyor_20k", device="cpu")
+model = PPO.load("conveyor_rl/ppo_conveyor_8x8", device="cpu")
 
 # [2] 상태 하나에 행동 하나 (가장 좋은 것)
 def predict(a, b, last):

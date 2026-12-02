@@ -6,7 +6,8 @@ sensor_a = DigitalInputDevice(17, pull_up=True)    # 1 = 감지
 sensor_b = DigitalInputDevice(27, pull_up=True)
 motor = Motor(forward=23, backward=24, pwm=False)  # forward = A 에서 B 쪽
 
-mode = "RIGHT" if sensor_a.value else "LEFT"       # 박스가 A 에 있으면 B 쪽으로 출발
+# 박스가 A 에 있으면 B 쪽으로 출발
+mode = "RIGHT" if sensor_a.value else "LEFT"
 print("출발:", mode)
 try:
     while True:
